@@ -1,5 +1,5 @@
 // Connect to the local Node.js signaling server running on port 5000
-const socket = io('http://127.0.0.1:5000');
+const socket = io('https://lightning-backend.onrender.com');
 
 let roomId = null;
 let peerConnection = null;
