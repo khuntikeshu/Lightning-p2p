@@ -1,0 +1,313 @@
+/* Modern UI CSS Reset and Variable Definitions */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --secondary: #10b981;
+    --secondary-hover: #059669;
+    --accent: #f43f5e;
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+}
+
+/* Header Styling */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    background: linear-gradient(to right, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Glassmorphism Card Component */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #cbd5e1;
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+}
+
+/* Actions and Layout Elements */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.divider {
+    text-align: center;
+    position: relative;
+    margin: 4px 0;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 1;
+}
+
+.divider span {
+    background: #161933;
+    padding: 0 12px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.join-container {
+    display: flex;
+    gap: 12px;
+}
+
+/* Input Fields Styling */
+input[type="text"] {
+    flex: 1;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text-main);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary);
+}
+
+input[type="file"] {
+    background: rgba(15, 23, 42, 0.4);
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input[type="file"]:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+input[type="file"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Interactive Buttons */
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn.primary {
+    background: var(--primary);
+    color: #fff;
+}
+
+.btn.primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.btn.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn.secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Room Display Panels */
+.room-display {
+    margin-top: 20px;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px dashed rgba(99, 102, 241, 0.3);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+}
+
+.room-display p {
+    font-size: 0.85rem;
+    color: #a5b4fc;
+    margin-bottom: 8px;
+}
+
+.id-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+#currentRoomIdText {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #fff;
+}
+
+.btn.mini {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+}
+
+.btn.mini.copied {
+    background: var(--secondary);
+}
+
+/* Dashboard Status and Pipelines */
+.status-box {
+    background: rgba(15, 23, 42, 0.4);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    border-left: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.transfer-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.action-send {
+    width: 100%;
+    background: var(--secondary);
+    padding: 14px;
+}
+
+.action-send:hover:not(:disabled) {
+    background: var(--secondary-hover);
+}
+
+/* Micro-interaction Animation Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* Dynamic Live Progress Tracking System */
+.progress-box {
+    margin-top: 20px;
+}
+
+.progress-bar-wrapper {
+    background: rgba(15, 23, 42, 0.8);
+    border-radius: 99px;
+    height: 10px;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar-fill {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    height: 100%;
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+/* Assembly Download Trigger Frame link */
+.download-link {
+    display: inline-block;
+    color: #fff;
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Encrypted File Sharing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lightning P2P</h1>
+            <p>Direct peer-to-peer secure file sharing powered by WebRTC</p>
+        </header>
+
+        <main>
+            <section class="room-controls card">
+                <h2>Connect with a Peer</h2>
+                <div class="actions">
+                    <button id="createRoomBtn" class="btn primary">Create Sharing Room</button>
+                    <div class="divider"><span>OR</span></div>
+                    <div class="join-container">
+                        <input type="text" id="roomInput" placeholder="Enter 6-digit Room ID" maxlength="6">
+                        <button id="joinRoomBtn" class="btn secondary">Join Room</button>
+                    </div>
+                </div>
+
+                <div id="roomIdDisplay" class="room-display hidden">
+                    <p>Share this Room ID with your friend:</p>
+                    <div class="id-wrapper">
+                        <span id="currentRoomIdText">-</span>
+                        <button id="copyBtn" class="btn mini">Copy ID</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sharing-panel card">
+                <h2>File Engine Dashboard</h2>
+                <div id="statusText" class="status-box">No active session. Create or join a room to start.</div>
+                
+                <div class="transfer-zone">
+                    <input type="file" id="fileInput" disabled>
+                    <button id="sendBtn" class="btn primary action-send" disabled>Transmit File</button>
+                </div>
+
+                <div id="progressContainer" class="progress-box hidden">
+                    <div class="progress-bar-wrapper">
+                        <div id="progressBar" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
